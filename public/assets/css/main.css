@@ -1,0 +1,118 @@
+/* public/assets/css/main.css */
+
+/* ===========================
+    CSS VARIABLES — MATCHMIND
+   =========================== */
+:root {
+    --pitch-black: #0a0c0f;
+    --deep-slate: #111418;
+    --card-bg: #16191e;
+    --card-border: #252a31;
+    --muted: #3a414c;
+    --text-tertiary: #5a6270;
+    --text-secondary: #8a9ab0;
+    --text-primary: #e8ecf2;
+    --text-white: #ffffff;
+
+    --green-bright: #00e676;
+    --green-mid: #00c853;
+    --green-dark: #00692b;
+    --green-glow: rgba(0, 230, 118, 0.15);
+
+    --amber: #ffab40;
+    --amber-glow: rgba(255, 171, 64, 0.12);
+    --danger: #ff5252;
+    --info: #448aff;
+
+    --font-display: "Bebas Neue", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    --sp-sm: 8px;
+    --sp-md: 16px;
+    --sp-lg: 24px;
+    --sp-xl: 40px;
+    --sp-2xl: 80px;
+
+    --r-md: 10px;
+    --r-lg: 16px;
+    --r-pill: 999px;
+
+    --ease: cubic-bezier(0.22, 0.68, 0, 1.2);
+    --t-mid: 260ms;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--pitch-black);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Pitch grid background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 230, 118, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 230, 118, 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 var(--sp-lg);
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero Section */
+.guide-hero {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+.guide-hero .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green-bright);
+    background: var(--green-glow);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    border-radius: var(--r-pill);
+    padding: 4px 14px;
+    margin-bottom: var(--sp-lg);
+    letter-spacing: 0.1em;
+}
+
+.guide-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 8vw, 88px);
+    color: var(--text-white);
+    line-height: 1;
+}
+
+.guide-hero h1 span {
+    color: var(--green-bright);
+}
+
+.guide-hero p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 520px;
+    margin: var(--sp-md) auto var(--sp-lg);
+}

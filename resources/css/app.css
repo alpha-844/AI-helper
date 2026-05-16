@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * MatchMind theme overrides for Tailwind/Breeze components.
+ * The original theme is loaded from public/assets/css/main.css + components.css.
+ * These overrides ensure Breeze-generated components look consistent with the
+ * dark black/green MatchMind identity.
+ */
+
+/* Prevent Tailwind's base from overriding the MatchMind body styles */
+body {
+    background: var(--pitch-black, #0a0c0f) !important;
+    color: var(--text-primary, #e8ecf2) !important;
+    font-family: var(--font-body, 'DM Sans', sans-serif) !important;
+}
+
+/* Override Breeze's default form input styling to match theme */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="tel"],
+input[type="search"],
+select,
+textarea {
+    background-color: var(--deep-slate, #111418) !important;
+    border-color: var(--card-border, #252a31) !important;
+    color: var(--text-primary, #e8ecf2) !important;
+    border-radius: var(--r-md, 10px) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green-bright, #00e676) !important;
+    box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.12) !important;
+    --tw-ring-color: transparent !important;
+}
+
+/* Override Breeze label styling */
+label {
+    color: var(--text-secondary, #8a9ab0) !important;
+}
+
+/* Checkbox override */
+input[type="checkbox"] {
+    background-color: var(--deep-slate, #111418) !important;
+    border-color: var(--card-border, #252a31) !important;
+    color: var(--green-bright, #00e676) !important;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--green-bright, #00e676) !important;
+    border-color: var(--green-bright, #00e676) !important;
+}
+
+/* Links in auth pages */
+a.underline {
+    color: var(--green-bright, #00e676) !important;
+}
+
+a.underline:hover {
+    color: var(--text-white, #ffffff) !important;
+}
